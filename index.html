@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>💀 GRAHAM GAME CENTER | منوی کناری اسکرول‌دار 💀</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 20% 10%, #0f0c29, #000000);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffeedd;
+    padding: 15px 12px 30px;
+    position: relative;
+    overflow-x: hidden;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(2px 2px at 20% 30%, #ffaa55, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 80% 70%, #ff3366, rgba(0,0,0,0));
+    background-size: 200px 200px, 300px 300px;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+h2 {
+    text-align: center;
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #FF3366, #FFD700, #FF6600);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px #ff3366aa;
+}
+.page { display: none; animation: fadeIn 0.3s ease; }
+.active { display: block; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+.card {
+    background: rgba(10, 5, 20, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 32px;
+    padding: 18px;
+    margin: 12px 6px;
+    border: 1px solid rgba(255, 100, 50, 0.6);
+    box-shadow: 0 20px 35px -12px #ff000055, inset 0 0 15px rgba(255,100,0,0.1);
+}
+.login-card {
+    background: linear-gradient(145deg, #1a0a2ecc, #0a0518cc);
+    border: 2px solid #ff6600;
+    box-shadow: 0 0 35px rgba(255, 50, 0, 0.4);
+}
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.stat {
+    background: #000000aa;
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: 1px solid #ff8844;
+    backdrop-filter: blur(4px);
+}
+.xp-number {
+    text-align: center;
+    margin-top: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #1a0a2ecc, #0a0515cc);
+    border-radius: 50px;
+    border: 2px solid #ff6600;
+    box-shadow: 0 0 20px #ff3300aa;
+}
+.xp-big-number {
+    font-size: 2.8rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ffcc44, #ff8844);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px #ff6600;
+}
+.xp-label { font-size: 0.8rem; opacity: 0.7; margin-top: 5px; }
+button {
+    background: linear-gradient(135deg, #8b0000, #3a0000);
+    border: 1px solid #ffaa44;
+    padding: 12px 20px;
+    margin: 6px;
+    border-radius: 50px;
+    font-weight: bold;
+    color: #FFD966;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.07s linear;
+    box-shadow: 0 5px 15px black;
+}
+button:active { transform: scale(0.94); background: #ff4400; color: black; }
+button:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
+.game-btn {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    background: linear-gradient(95deg, #4a0033, #1f0015);
+    border-right: 6px solid #ff3300;
+    font-size: 1rem;
+    padding: 14px;
+}
+.logout-btn {
+    background: linear-gradient(95deg, #8b0000, #4a0000);
+    border-right: 6px solid #ff0000;
+    margin-top: 20px;
+}
+.login-btn {
+    background: linear-gradient(135deg, #ff6600, #aa2200);
+    font-size: 1.3rem;
+    padding: 14px 35px;
+    color: white;
+}
+.admin-panel {
+    background: linear-gradient(135deg, #0a0a2e, #000000);
+    border: 2px solid #00ffaa;
+    box-shadow: 0 0 25px #00ffaa55;
+}
+.big-coin {
+    font-size: 85px;
+    text-align: center;
+    cursor: pointer;
+    background: radial-gradient(circle, #ffaa33, #cc5500);
+    width: 150px;
+    height: 150px;
+    line-height: 150px;
+    border-radius: 75px;
+    margin: 20px auto;
+    transition: 0.05s linear;
+    box-shadow: 0 0 30px #ff6600;
+}
+.big-coin:active { transform: scale(0.88) rotate(3deg); }
+.arena {
+    width: 320px;
+    height: 320px;
+    background: #0a050f;
+    margin: 10px auto;
+    position: relative;
+    border-radius: 30px;
+    border: 3px solid #ff5500;
+    overflow: hidden;
+    box-shadow: inset 0 0 30px rgba(255,0,0,0.3), 0 0 20px #ff0000;
+}
+.target-ball {
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle, #ff5555, #aa0000);
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    box-shadow: 0 0 15px red;
+    transition: all 0.02s linear;
+}
+input {
+    background: #1a0a1a;
+    border: 2px solid #ff8844;
+    border-radius: 50px;
+    padding: 12px 20px;
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+    margin: 10px;
+    width: 75%;
+    box-shadow: inset 0 0 10px rgba(255,100,0,0.3);
+}
+.secret-glow {
+    border: 2px solid #ffaa00;
+    box-shadow: 0 0 20px #ff6600;
+}
+.boss-attack-info {
+    background: #1a0a0a;
+    padding: 10px;
+    border-radius: 30px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #ff6600;
+}
+.admin-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #000000cc;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.7rem;
+    backdrop-filter: blur(5px);
+    border: 2px solid #00ffaa;
+    z-index: 999;
+    box-shadow: 0 0 15px #00ffaa;
+    transition: 0.1s;
+}
+.admin-icon:active { transform: scale(0.9); }
+.boss-bar {
+    background: #2a0000;
+    border-radius: 20px;
+    height: 12px;
+    margin: 10px 0;
+}
+.boss-fill {
+    background: linear-gradient(90deg, #ff0000, #ff6600);
+    width: 100%;
+    height: 12px;
+    border-radius: 20px;
+    box-shadow: 0 0 8px red;
+}
+.next-level-info {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-top: 8px;
+    color: #ffaa66;
+}
+.backup-info {
+    background: #00ffaa22;
+    border: 1px solid #00ffaa;
+    border-radius: 20px;
+    padding: 8px;
+    margin-top: 10px;
+    font-size: 0.7rem;
+    text-align: center;
+}
+.input-group {
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.welcome-icon {
+    font-size: 4rem;
+    margin: 15px;
+}
+.confirm-dialog {
+    position: fixed;
+    top: 30%;
+    left: 10%;
+    right: 10%;
+    background: #1a0a2e;
+    border: 2px solid #ff6600;
+    border-radius: 30px;
+    padding: 20px;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 0 50px black;
+}
+.confirm-dialog button {
+    margin: 10px;
+    padding: 10px 25px;
+}
+
+/* ========== منوی کناری اسکرول‌دار (Sidebar) ========== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: linear-gradient(145deg, #0a0518, #1a0a2e);
+    backdrop-filter: blur(20px);
+    border-left: 2px solid #ff6600;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.8);
+    z-index: 1001;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.sidebar.open {
+    right: 0;
+}
+.sidebar-header {
+    text-align: center;
+    padding: 20px 15px 15px;
+    border-bottom: 1px solid #ff6600;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+.sidebar-header h3 {
+    color: #ffaa44;
+    font-size: 1.5rem;
+}
+.sidebar-header p {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 15px 20px 15px;
+    direction: rtl;
+}
+.sidebar-content::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-content::-webkit-scrollbar-track {
+    background: #1a0a2e;
+}
+.sidebar-content::-webkit-scrollbar-thumb {
+    background: #ff6600;
+    border-radius: 10px;
+}
+.sidebar-item {
+    background: rgba(255, 100, 0, 0.15);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid rgba(255, 100, 0, 0.3);
+}
+.sidebar-item h4 {
+    color: #ffaa44;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+.sidebar-item p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #ffdd99;
+}
+.sidebar-contact {
+    background: rgba(0, 255, 170, 0.1);
+    border: 1px solid #00ffaa;
+    text-align: center;
+}
+.sidebar-contact .copy-id {
+    background: #00ffaa22;
+    padding: 8px;
+    border-radius: 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #00ffaa;
+}
+.sidebar-close {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #ff8888;
+    z-index: 10;
+}
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    display: none;
+}
+.sidebar-overlay.active {
+    display: block;
+}
+.menu-icon {
+    position: fixed;
+    top: 20px;
+    right: 15px;
+    background: #000000aa;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.6rem;
+    backdrop-filter: blur(5px);
+    border: 1px solid #ff6600;
+    z-index: 998;
+    transition: 0.1s;
+}
+.menu-icon:active { transform: scale(0.9); }
+</style>
+</head>
+<body>
+
+<h2>💀 GRAHAM GAME CENTER ULTRA 💀</h2>
+
+<!-- دکمه منوی کناری -->
+<div class="menu-icon" onclick="toggleSidebar()">☰</div>
+
+<!-- منوی کناری اسکرول‌دار -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-close" onclick="closeSidebar()">✕</div>
+    <div class="sidebar-header">
+        <h3>🔥 GRAHAM GAME CENTER 🔥</h3>
+        <p>نسخه ULTRA | جهنمی ترین گیم سنتر</p>
+    </div>
+    <div class="sidebar-content">
+        <div class="sidebar-item">
+            <h4>📖 درباره ما</h4>
+            <p>گراهام گیم سنتر یک پلتفرم بازی‌های آرکید و ماجراجویی است که با هدف ایجاد سرگرمی و چالش برای گیمرهای حرفه‌ای ساخته شده. با جمع‌آوری XP و کشتن باس‌ها، به قلمروهای مخفی سفر کن!</p>
+            <p style="margin-top:8px;">✨ ویژگی‌ها:<br>
+            - ۱۵+ بازی متنوع<br>
+            - سیستم لول آپ و XP<br>
+            - باس فایت روزانه<br>
+            - قلمروهای مخفی<br>
+            - رقابت برای صدرنشینی</p>
+        </div>
+        
+        <div class="sidebar-item sidebar-contact">
+            <h4>📞 پشتیبانی</h4>
+            <p>برای ارتباط با تیم پشتیبانی، مشکلات فنی، یا پیشنهادات خود می‌توانید از طریق روبیکا با ما در تماس باشید.</p>
+            <div class="copy-id" onclick="copySupportId()">
+                🆔 آیدی روبیکا: @admin10blue
+            </div>
+            <p style="font-size:0.7rem; margin-top:8px;">کلیک کنید تا کپی شود</p>
+        </div>
+        
+        <div class="sidebar-item">
+            <h4>🎮 آمار شما</h4>
+            <p>💰 سکه: <span id="sidebarCoins">0</span></p>
+            <p>⭐ لول: <span id="sidebarLevel">1</span></p>
+            <p>⚡ XP: <span id="sidebarXp">0</span></p>
+            <p>🎯 تا لول بعد: <span id="sidebarNext">500</span> XP</p>
+        </div>
+        
+        <div class="sidebar-item">
+            <h4>👑 لیدربرد (نزدیکان)</h4>
+            <p>🔥 شما: لول <span id="sidebarLevel2">1</span> | <span id="sidebarXp2">0</span> XP</p>
+            <p>⭐ رکورد باس کشته شده: <span id="bossRecord">0</span> بار</p>
+        </div>
+        
+        <div class="sidebar-item">
+            <h4>📢 نسخه بازی</h4>
+            <p>ورژن 3.1.0 | آپدیت آخر: دی 1403</p>
+            <p>توسعه‌دهنده: GRAHAM TEAM</p>
+            <p style="margin-top:5px;">✅ منوی کناری اسکرول‌دار</p>
+        </div>
+        
+        <div class="sidebar-item">
+            <h4>🎮 راهنما</h4>
+            <p>• با بازی‌ها سکه و XP جمع کن<br>
+            • هر 500 XP یه لول میری بالا<br>
+            • با لول 6 بازی مخفی باز میشه<br>
+            • با 2000 XP وارد قلمرو مخفی شو<br>
+            • روزی 2 بار میتونی باس رو بکشی</p>
+        </div>
+    </div>
+</div>
+
+<!-- لاگین صفحه -->
+<div id="loginPage" class="page active">
+<div class="card login-card" style="text-align:center; margin-top: 40px;">
+<h3 style="font-size:2rem; margin-bottom:15px;">🔥 به جهنم خوش اومدی 🔥</h3>
+<div class="welcome-icon">👹</div>
+<p style="margin-bottom:15px;">اسم خودتو وارد کن تا ماجراجویی شروع بشه!</p>
+<input type="text" id="playerNameInput" placeholder="اسم تو..." style="width:80%; text-align:center;">
+<br><br>
+<button class="login-btn" onclick="startGame()">🚀 شروع ماجراجویی 🚀</button>
+</div>
+</div>
+
+<!-- صفحه اصلی HOME -->
+<div id="homePage" class="page">
+<div class="card">
+<div style="font-size:1.5rem; text-align:center; font-weight:bold; color:#ffaa66" id="displayName">---</div>
+<div class="stats">
+<div class="stat">💰 <span id="coinCount">0</span> سکه</div>
+<div class="stat">⭐ لول <span id="levelCount">1</span></div>
+</div>
+<div class="xp-number">
+<div class="xp-big-number" id="xpCount">0</div>
+<div class="xp-label">✨ تجربه کل ✨</div>
+<div class="next-level-info" id="nextLevelInfo">تا لول بعد: 500 XP</div>
+</div>
+</div>
+
+<!-- BOSS -->
+<div class="card">
+<h3>👹 باس جهنمی 👹</h3>
+<div class="boss-bar"><div id="bossFill" class="boss-fill"></div></div>
+<p>❤️ سلامت: <span id="bossHp">500</span></p>
+<button id="attackBossBtn" onclick="attackBoss()">⚔️ حمله به باس ⚔️</button>
+<div class="boss-attack-info" id="bossAttackInfo"></div>
+<p style="font-size:0.7rem; margin-top:8px;">💀 روزی ۲ بار میتونی باس رو بکشی 💀</p>
+</div>
+
+<!-- بازی مخفی -->
+<div class="card">
+<h3>🔒 بازی مخفی 🔒</h3>
+<p id="lockedMsg">❌ برای باز کردن به لول 6 نیاز داری ❌</p>
+<div id="unlockArea" style="display:none;">
+<button class="game-btn" onclick="showPage('secretGamePage')">🎮 بازی افسانه‌ای 🎮</button>
+</div>
+</div>
+
+<!-- منوی بازی‌ها -->
+<button class="game-btn" onclick="showPage('clickerPage')">💰 کلیکر طلایی</button>
+<button class="game-btn" onclick="showPage('dicePage')">🎲 تاس شانس</button>
+<button class="game-btn" onclick="showPage('aimPage')">🎯 هدف زن چرخان</button>
+<button class="game-btn" onclick="showPage('memoryPage')">🧠 حافظه</button>
+<button class="game-btn" onclick="showPage('guessPage')">🧩 حدس عدد</button>
+<button class="game-btn" onclick="showPage('speedPage')">⚡ سرعت کلیک</button>
+<button class="game-btn" onclick="showPage('reactionPage')">⚡ واکنش سریع</button>
+<button class="game-btn" onclick="showPage('mathPage')">🔢 ریاضی سریع</button>
+<button class="game-btn" onclick="showPage('brickPage')">🧱 آجر شکن</button>
+<button class="game-btn" onclick="showPage('coinFlipPage')">🪙 شیر یا خط</button>
+<button class="game-btn" onclick="showPage('rockPaperPage')">✊ سنگ کاغذ قیچی</button>
+<button class="game-btn" onclick="showPage('snakePage')">🐍 مار خونه</button>
+<button class="game-btn" onclick="dailyReward()">🎁 جایزه روزانه</button>
+<button class="game-btn" onclick="wheelReward()">🎡 گردونه شانس</button>
+<button class="game-btn secret-glow" onclick="secretRealm()">🌋 قلمرو مخفی (2000 XP)</button>
+<button class="game-btn logout-btn" onclick="showLogoutConfirm()">🚪 خروج از حساب 🚪</button>
+</div>
+
+<!-- پنل ادمین -->
+<div id="adminPanelPage" class="page">
+<div class="card admin-panel">
+<h2 style="color:#00ffaa;">👑 پنل ادمین 👑</h2>
+<p style="color:#00ffaa; font-size:0.7rem;">رمز: armin92ariuhtyol</p>
+<div style="margin:15px 0; background:#00000055; border-radius:20px; padding:10px;">
+<h3 style="color:#00ffaa;">💾 ذخیره و بازیابی</h3>
+<button onclick="saveBackup()" style="background:#006600;">📀 ذخیره وضعیت</button>
+<button onclick="loadBackup()" style="background:#660066;">🔄 بازیابی وضعیت</button>
+<div id="backupStatus" class="backup-info">⏳ هیچ بکاپی ذخیره نشده</div>
+</div>
+<div class="input-group"><input type="number" id="adminCoins" placeholder="سکه"><button onclick="setAdminCoins()">تنظیم</button><button onclick="addAdminCoins(1000)">+1000</button></div>
+<div class="input-group"><input type="number" id="adminXp" placeholder="XP"><button onclick="setAdminXp()">تنظیم</button><button onclick="addAdminXp(1000)">+1000</button></div>
+<div class="input-group"><input type="number" id="adminLevel" placeholder="لول"><button onclick="setAdminLevel()">تنظیم لول</button></div>
+<div class="input-group"><button onclick="resetBossAdmin()">🔄 ریست باس</button><button onclick="killBossAdmin()">💀 کشتن باس</button></div>
+<div class="input-group"><button onclick="unlockSecretRealm()">🌋 آنلاک قلمرو</button><button onclick="unlockLevel6()">⭐ آنلاک لول 6</button></div>
+<div class="input-group"><button onclick="unlockEverything()">👑 آنلاک همه چیز</button></div>
+<button onclick="showPage('homePage')" style="background:#00ffaa; color:#000;">🔙 خروج</button>
+</div>
+</div>
+
+<!-- صفحه بازی‌ها -->
+<div id="clickerPage" class="page"><div style="text-align:center"><h3>💰 کلیکر طلایی</h3><div class="big-coin" onclick="clickCoin()">🪙</div><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="dicePage" class="page"><div style="text-align:center"><h3>🎲 تاس شانس</h3><h1 id="diceResult" style="font-size:4rem">🎲</h1><button onclick="rollDice()">پرتاب</button><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="aimPage" class="page"><div style="text-align:center"><h3>🎯 هدف زن چرخان</h3><div class="arena" id="arena" onclick="hitTarget()"><div id="movingBall" class="target-ball" style="left:130px;top:130px"></div></div><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="memoryPage" class="page"><div style="text-align:center"><h3>🧠 حافظه</h3><button onclick="playMemory()">شروع چالش</button><p id="memoryOut" style="margin-top:15px"></p><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="guessPage" class="page"><div style="text-align:center"><h3>🧩 حدس عدد 1 تا 5</h3><input id="guessInput" type="number"><button onclick="checkGuess()">حدس بزن</button><p id="guessOut"></p><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="speedPage" class="page"><div style="text-align:center"><h3>⚡ سرعت کلیک</h3><h1 id="speedTimer">10</h1><button onclick="startSpeed()">شروع</button><button onclick="speedClick()">کلیک کن!</button><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="reactionPage" class="page"><div style="text-align:center"><h3>⚡ واکنش سریع</h3><h2 id="reactionText">آماده؟</h2><button onclick="startReaction()">شروع</button><button onclick="hitReaction()">بزن!</button><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="mathPage" class="page"><div style="text-align:center"><h3>🔢 ریاضی سریع</h3><h2 id="mathQuestion">?</h2><input id="mathAnswer"><button onclick="newMath()">سوال جدید</button><button onclick="checkMath()">جواب</button><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="brickPage" class="page"><div style="text-align:center"><h3>🧱 آجر شکن</h3><div style="background:#1a0a2e; padding:20px; border-radius:20px; margin:10px;"><div id="bricks" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:15px 0;"></div><button onclick="breakBrick()">🔨 بزن به آجر!</button><p id="brickMsg"></p></div><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="coinFlipPage" class="page"><div style="text-align:center"><h3>🪙 شیر یا خط</h3><div class="card"><button onclick="flipCoin('شیر')">🦁 شیر</button><button onclick="flipCoin('خط')">📄 خط</button><p id="flipResult" style="margin-top:15px; font-size:1.3rem;"></p></div><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="rockPaperPage" class="page"><div style="text-align:center"><h3>✊ سنگ کاغذ قیچی ✊</h3><div class="card"><button onclick="playRPS('سنگ')">🪨 سنگ</button><button onclick="playRPS('کاغذ')">📄 کاغذ</button><button onclick="playRPS('قیچی')">✂️ قیچی</button><p id="rpsResult" style="margin-top:15px; font-size:1.1rem;"></p></div><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="snakePage" class="page"><div style="text-align:center"><h3>🐍 مار خونه 🐍</h3><div class="card"><p>عدد 1 تا 10 حدس بزن!</p><input type="number" id="snakeGuess" placeholder="عدد 1-10"><button onclick="playSnake()">حدس بزن</button><p id="snakeResult"></p></div><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+<div id="secretGamePage" class="page"><div style="text-align:center"><h3>⚔️ نبرد با اژدها ⚔️</h3><div class="card"><p>🐉 سلامت اژدها: <span id="dragonHp">100</span></p><button onclick="attackDragon()">🗡️ حمله 🗡️</button><p id="dragonMsg"></p></div><button onclick="showPage('homePage')">🔙 بازگشت</button></div></div>
+
+<!-- دکمه ادمین -->
+<div class="admin-icon" onclick="openAdmin()">👑</div>
+
+<script>
+// ========== داده‌ها ==========
+let coins = 0, xp = 0, level = 1, userName = "";
+let lastDaily = 0, lastWheel = 0;
+let bossHP = 500, bossKilledToday = 0, lastBossReset = 0;
+let dragonHP = 100;
+let secretNum = Math.floor(Math.random()*5)+1;
+let mathA = 0, mathB = 0;
+let speedActive = false, speedCount = 0, speedTime = 10, speedInt = null;
+let reactActive = false, reactTO = null;
+let snakeNumber = Math.floor(Math.random()*10)+1;
+
+// متغیرهای بازی هدف زن چرخان
+let ballX = 130, ballY = 130;
+let ballVX = 3, ballVY = 3;
+let ballInterval = null;
+
+// متغیرهای بازی آجر شکن
+let bricks = [true, true, true, true, true, true, true, true, true];
+let brickHitCount = 0;
+
+function loadData() {
+    coins = parseInt(localStorage.getItem("gc_coins_final6")) || 0;
+    xp = parseInt(localStorage.getItem("gc_xp_final6")) || 0;
+    level = parseInt(localStorage.getItem("gc_level_final6")) || 1;
+    userName = localStorage.getItem("gc_name_final6") || "";
+    lastDaily = parseInt(localStorage.getItem("gc_daily_final6")) || 0;
+    lastWheel = parseInt(localStorage.getItem("gc_wheel_final6")) || 0;
+    bossHP = parseInt(localStorage.getItem("gc_boss_final6")) || 500;
+    bossKilledToday = parseInt(localStorage.getItem("gc_boss_killed_final6")) || 0;
+    lastBossReset = parseInt(localStorage.getItem("gc_boss_reset_final6")) || 0;
+    if(bossHP <= 0) bossHP = 500;
+    
+    let now = Date.now();
+    if(now - lastBossReset >= 86400000) {
+        bossKilledToday = 0;
+        lastBossReset = now;
+    }
+    level = 1 + Math.floor(xp / 500);
+    updateUI();
+    updateSidebarStats();
+}
+
+function saveData() {
+    localStorage.setItem("gc_coins_final6", coins);
+    localStorage.setItem("gc_xp_final6", xp);
+    localStorage.setItem("gc_level_final6", level);
+    localStorage.setItem("gc_name_final6", userName);
+    localStorage.setItem("gc_daily_final6", lastDaily);
+    localStorage.setItem("gc_wheel_final6", lastWheel);
+    localStorage.setItem("gc_boss_final6", bossHP);
+    localStorage.setItem("gc_boss_killed_final6", bossKilledToday);
+    localStorage.setItem("gc_boss_reset_final6", lastBossReset);
+    updateUI();
+    updateSidebarStats();
+}
+
+function updateUI() {
+    let coinSpan = document.getElementById("coinCount");
+    let xpSpan = document.getElementById("xpCount");
+    let levelSpan = document.getElementById("levelCount");
+    let nameSpan = document.getElementById("displayName");
+    if(coinSpan) coinSpan.innerHTML = coins;
+    if(xpSpan) xpSpan.innerHTML = xp;
+    if(levelSpan) levelSpan.innerHTML = level;
+    if(nameSpan) nameSpan.innerHTML = userName || "بازیکن";
+    
+    let next = 500 - (xp % 500);
+    if(next === 500) next = 0;
+    let nextInfo = document.getElementById("nextLevelInfo");
+    if(nextInfo) nextInfo.innerHTML = next ? `⭐ تا لول بعد: ${next} XP` : "🎉 آماده لول آپ!";
+    
+    let percent = (bossHP / 500) * 100;
+    let bossFill = document.getElementById("bossFill");
+    if(bossFill) bossFill.style.width = Math.max(0, percent) + "%";
+    let bossHpSpan = document.getElementById("bossHp");
+    if(bossHpSpan) bossHpSpan.innerHTML = bossHP;
+    
+    let remaining = 2 - bossKilledToday;
+    let info = document.getElementById("bossAttackInfo");
+    if(info) {
+        if(remaining > 0) info.innerHTML = `⚔️ امروز ${bossKilledToday}/2 بار کشتی | ${remaining} بار مونده ⚔️`;
+        else info.innerHTML = `✅ امروز هر ۲ بار باس رو کشتی! فردا بیا ✅`;
+    }
+    
+    let attackBtn = document.getElementById("attackBossBtn");
+    if(attackBtn) attackBtn.disabled = (bossKilledToday >= 2);
+    
+    let unlockDiv = document.getElementById("unlockArea");
+    let lockedMsg = document.getElementById("lockedMsg");
+    if(level >= 6) {
+        if(unlockDiv) unlockDiv.style.display = "block";
+        if(lockedMsg) lockedMsg.innerHTML = "✅✅✅ بازی مخفی باز شد! ✅✅✅";
+    } else {
+        if(unlockDiv) unlockDiv.style.display = "none";
+        if(lockedMsg) lockedMsg.innerHTML = `❌ لول 6 لازمه (لول فعلی: ${level}) ❌`;
+    }
+}
+
+function updateSidebarStats() {
+    let sCoin = document.getElementById("sidebarCoins");
+    let sLevel = document.getElementById("sidebarLevel");
+    let sXp = document.getElementById("sidebarXp");
+    let sNext = document.getElementById("sidebarNext");
+    let sLevel2 = document.getElementById("sidebarLevel2");
+    let sXp2 = document.getElementById("sidebarXp2");
+    let bossRecord = document.getElementById("bossRecord");
+    
+    if(sCoin) sCoin.innerHTML = coins;
+    if(sLevel) sLevel.innerHTML = level;
+    if(sXp) sXp.innerHTML = xp;
+    if(sNext) {
+        let next = 500 - (xp % 500);
+        if(next === 500) next = 0;
+        sNext.innerHTML = next;
+    }
+    if(sLevel2) sLevel2.innerHTML = level;
+    if(sXp2) sXp2.innerHTML = xp;
+    if(bossRecord) bossRecord.innerHTML = bossKilledToday;
+}
+
+function gainReward(coin, exp) {
+    coins += coin;
+    xp += exp;
+    let oldLevel = level;
+    level = 1 + Math.floor(xp / 500);
+    if(oldLevel !== level) alert(`🎉 لول آپ! به لول ${level} رسیدی! 🎉`);
+    saveData();
+}
+
+function startGame() {
+    let name = document.getElementById("playerNameInput").value.trim();
+    if(!name) { alert("🔥 یه اسم برای خودت انتخاب کن!"); return; }
+    userName = name;
+    saveData();
+    showPage("homePage");
+}
+
+// ========== منوی کناری ==========
+function toggleSidebar() {
+    let sidebar = document.getElementById("sidebar");
+    let overlay = document.getElementById("sidebarOverlay");
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("active");
+    updateSidebarStats();
+}
+
+function closeSidebar() {
+    let sidebar = document.getElementById("sidebar");
+    let overlay = document.getElementById("sidebarOverlay");
+    sidebar.classList.remove("open");
+    overlay.classList.remove("active");
+}
+
+function copySupportId() {
+    let text = "@admin10blue";
+    navigator.clipboard.writeText(text).then(() => {
+        alert("✅ آیدی پشتیبانی کپی شد: " + text);
+    }).catch(() => {
+        alert("❌ کپی نشد، دستی کپی کن: " + text);
+    });
+}
+
+// ========== دکمه خروج از حساب ==========
+function showLogoutConfirm() {
+    let confirmDiv = document.createElement("div");
+    confirmDiv.className = "confirm-dialog";
+    confirmDiv.innerHTML = `
+        <h3>🚪 خروج از حساب 🚪</h3>
+        <p>آیا مطمئنی میخوای از اکانتت خارج شی؟</p>
+        <p style="color:#ff6666; font-size:0.8rem;">⚠️ همه چیز از دست میره و به صفحه ورود میری ⚠️</p>
+        <button onclick="confirmLogout()" style="background:#ff0000;">✅ بله، خارج شو</button>
+        <button onclick="closeConfirmDialog()" style="background:#00aa00;">❌ نه، میمونم</button>
+    `;
+    document.body.appendChild(confirmDiv);
+}
+
+function closeConfirmDialog() {
+    let dialog = document.querySelector(".confirm-dialog");
+    if(dialog) dialog.remove();
+}
+
+function confirmLogout() {
+    localStorage.removeItem("gc_coins_final6");
+    localStorage.removeItem("gc_xp_final6");
+    localStorage.removeItem("gc_level_final6");
+    localStorage.removeItem("gc_name_final6");
+    localStorage.removeItem("gc_daily_final6");
+    localStorage.removeItem("gc_wheel_final6");
+    localStorage.removeItem("gc_boss_final6");
+    localStorage.removeItem("gc_boss_killed_final6");
+    localStorage.removeItem("gc_boss_reset_final6");
+    
+    coins = 0;
+    xp = 0;
+    level = 1;
+    userName = "";
+    bossHP = 500;
+    bossKilledToday = 0;
+    
+    closeConfirmDialog();
+    showPage("loginPage");
+    alert("🚪 از حسابت خارج شدی! دفعه بعد دوباره وارد شو 🚪");
+}
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    let target = document.getElementById(pageId);
+    if(target) target.classList.add("active");
+    updateUI();
+    closeSidebar();
+    
+    if(pageId === "aimPage") startMovingBall();
+    if(pageId === "secretGamePage") { dragonHP = 100; let dh = document.getElementById("dragonHp"); if(dh) dh.innerHTML = 100; }
+    if(pageId === "brickPage") initBricks();
+    if(pageId === "coinFlipPage") { let fr = document.getElementById("flipResult"); if(fr) fr.innerHTML = ""; }
+    if(pageId === "rockPaperPage") { let rps = document.getElementById("rpsResult"); if(rps) rps.innerHTML = ""; }
+    if(pageId === "snakePage") { snakeNumber = Math.floor(Math.random()*10)+1; let sr = document.getElementById("snakeResult"); if(sr) sr.innerHTML = ""; }
+}
+
+// ========== بقیه توابع بازی ==========
+function startMovingBall() {
+    if(ballInterval) clearInterval(ballInterval);
+    ballX = 130;
+    ballY = 130;
+    ballVX = 3;
+    ballVY = 3;
+    updateBallPosition();
+    ballInterval = setInterval(() => {
+        ballX += ballVX;
+        ballY += ballVY;
+        let arena = document.getElementById("arena");
+        if(arena) {
+            let maxX = arena.clientWidth - 55;
+            let maxY = arena.clientHeight - 55;
+            if(ballX <= 0) { ballX = 0; ballVX = -ballVX; }
+            if(ballY <= 0) { ballY = 0; ballVY = -ballVY; }
+            if(ballX >= maxX) { ballX = maxX; ballVX = -ballVX; }
+            if(ballY >= maxY) { ballY = maxY; ballVY = -ballVY; }
+            updateBallPosition();
+        }
+    }, 20);
+}
+function updateBallPosition() { let ball = document.getElementById("movingBall"); if(ball) { ball.style.left = ballX + "px"; ball.style.top = ballY + "px"; } }
+function hitTarget() { gainReward(3, 4); let ball = document.getElementById("movingBall"); if(ball) { ball.style.transform = "scale(0.8)"; setTimeout(() => { if(ball) ball.style.transform = ""; }, 100); } }
+function initBricks() { bricks = [true, true, true, true, true, true, true, true, true]; brickHitCount = 0; renderBricks(); let bm = document.getElementById("brickMsg"); if(bm) bm.innerHTML = ""; }
+function renderBricks() { let container = document.getElementById("bricks"); if(!container) return; container.innerHTML = ""; bricks.forEach((isAlive, idx) => { let brick = document.createElement("div"); brick.style.width = "70px"; brick.style.height = "40px"; brick.style.background = isAlive ? "#ff4444" : "#222"; brick.style.borderRadius = "8px"; brick.style.display = "flex"; brick.style.alignItems = "center"; brick.style.justifyContent = "center"; brick.style.color = "white"; brick.style.fontWeight = "bold"; brick.style.border = "1px solid #ffaa44"; brick.innerHTML = isAlive ? "🧱" : "💀"; brick.onclick = () => hitBrick(idx); container.appendChild(brick); }); }
+function hitBrick(idx) { if(bricks[idx]) { bricks[idx] = false; brickHitCount++; gainReward(5, 3); renderBricks(); let bm = document.getElementById("brickMsg"); if(bm) bm.innerHTML = `💥 آجر شکست! +5 سکه (${brickHitCount}/9)`; if(brickHitCount >= 9) { gainReward(50, 30); if(bm) bm.innerHTML = `🎉 همه آجرها رو شکستی! +50 سکه جایزه 🎉`; setTimeout(() => initBricks(), 2000); } } }
+function breakBrick() { let aliveIndices = bricks.map((alive, idx) => alive ? idx : null).filter(i => i !== null); if(aliveIndices.length > 0) { let random = aliveIndices[Math.floor(Math.random() * aliveIndices.length)]; hitBrick(random); } else { let bm = document.getElementById("brickMsg"); if(bm) bm.innerHTML = "همه آجرها شکسته شدن! دوباره شروع کن"; setTimeout(() => initBricks(), 1000); } }
+function flipCoin(choice) { let result = Math.random() < 0.5 ? "شیر" : "خط"; let msg = ""; if(choice === result) { gainReward(10, 5); msg = `🎉 ${result} اومد! بردی! +10 سکه 🎉`; } else { gainReward(0, 2); msg = `❌ ${result} اومد! باختی! ❌`; } let fr = document.getElementById("flipResult"); if(fr) fr.innerHTML = msg; }
+function playRPS(player) { let options = ["سنگ", "کاغذ", "قیچی"]; let bot = options[Math.floor(Math.random() * 3)]; let result = ""; if(player === bot) { gainReward(5, 3); result = `🤝 مساوی شد! من هم ${bot} انتخاب کردم. +5 سکه`; } else if((player === "سنگ" && bot === "قیچی") || (player === "کاغذ" && bot === "سنگ") || (player === "قیچی" && bot === "کاغذ")) { gainReward(15, 8); result = `🎉 بردی! من ${bot} بودم. +15 سکه 🎉`; } else { gainReward(0, 2); result = `💀 باختی! من ${bot} بودم. 💀`; } let rp = document.getElementById("rpsResult"); if(rp) rp.innerHTML = result; }
+function playSnake() { let guess = parseInt(document.getElementById("snakeGuess").value); if(isNaN(guess) || guess < 1 || guess > 10) { document.getElementById("snakeResult").innerHTML = "❌ عدد بین 1 تا 10 وارد کن!"; return; } if(guess === snakeNumber) { gainReward(20, 12); document.getElementById("snakeResult").innerHTML = `🎉 درست حدس زدی! عدد ${snakeNumber} بود. +20 سکه 🎉`; snakeNumber = Math.floor(Math.random()*10)+1; } else { gainReward(0, 2); document.getElementById("snakeResult").innerHTML = `❌ غلط! عدد ${snakeNumber} بود. دوباره تلاش کن ❌`; snakeNumber = Math.floor(Math.random()*10)+1; } document.getElementById("snakeGuess").value = ""; }
+function saveBackup() { let backup = { coins, xp, level, bossHP, bossKilledToday }; localStorage.setItem("gc_backup_final6", JSON.stringify(backup)); let bs = document.getElementById("backupStatus"); if(bs) bs.innerHTML = `✅ بکاپ ذخیره شد | سکه: ${coins} | XP: ${xp}`; alert("💾 وضعیت ذخیره شد!"); }
+function loadBackup() { let saved = localStorage.getItem("gc_backup_final6"); if(!saved) { alert("❌ بکاپی وجود ندارد!"); return; } let b = JSON.parse(saved); coins = b.coins; xp = b.xp; level = b.level; bossHP = b.bossHP; bossKilledToday = b.bossKilledToday; saveData(); alert("🔄 بازیابی شد!"); }
+function openAdmin() { let pwd = prompt("🔐 رمز پنل ادمین:"); if(pwd === "armin92ariuhtyol") showPage("adminPanelPage"); else if(pwd) alert("❌ رمز اشتباه!"); }
+function setAdminCoins() { let v = parseInt(document.getElementById("adminCoins").value); if(!isNaN(v)) { coins = v; saveData(); alert("💰 سکه تنظیم شد!"); } }
+function addAdminCoins(a) { coins += a; saveData(); alert(`💰 +${a} سکه | کل: ${coins}`); }
+function setAdminXp() { let v = parseInt(document.getElementById("adminXp").value); if(!isNaN(v)) { xp = v; level = 1 + Math.floor(xp/500); saveData(); alert(`⚡ XP تنظیم شد! لول: ${level}`); } }
+function addAdminXp(a) { xp += a; level = 1 + Math.floor(xp/500); saveData(); alert(`⚡ +${a} XP | کل: ${xp} | لول: ${level}`); }
+function setAdminLevel() { let v = parseInt(document.getElementById("adminLevel").value); if(!isNaN(v) && v>=1) { xp = (v-1)*500; level = v; saveData(); alert(`⭐ لول ${v} شد!`); } }
+function resetBossAdmin() { bossHP = 500; saveData(); alert("👹 باس ریست شد!"); }
+function killBossAdmin() { bossHP = 0; saveData(); alert("💀 باس کشته شد!"); }
+function unlockSecretRealm() { if(xp < 2000) { xp = 2000; level = 1 + Math.floor(xp/500); saveData(); alert("🌋 قلمرو مخفی آنلاک شد!"); } else alert("✅ قبلاً آنلاک است!"); }
+function unlockLevel6() { if(level < 6) { xp = 6 * 500; level = 6; saveData(); alert("⭐ لول 6 آنلاک شد!"); } else alert("✅ قبلاً لول 6 هستی!"); }
+function unlockEverything() { coins = 10000; xp = 10000; level = 1 + Math.floor(10000/500); bossHP = 500; bossKilledToday = 0; saveData(); alert("👑 همه چیز آنلاک شد!"); }
+function attackBoss() { if(bossKilledToday >= 2) { alert("❌ امروز هر ۲ بار باس رو کشتی! فردا بیا"); return; } let dmg = Math.floor(Math.random() * 35) + 20; bossHP -= dmg; if(bossHP < 0) bossHP = 0; gainReward(15, 8); if(bossHP <= 0) { bossKilledToday++; gainReward(150, 100); alert(`🏆 باس کشته شد! +150 سکه +100 XP (${bossKilledToday}/2)`); bossHP = 500; } saveData(); }
+function attackDragon() { if(level < 6) { alert("❌ لول 6 لازمه!"); return; } let dmg = Math.floor(Math.random() * 25) + 15; dragonHP -= dmg; if(dragonHP <= 0) { gainReward(100, 80); let dm = document.getElementById("dragonMsg"); if(dm) dm.innerHTML = "🎉 اژدها کشته شد! +100 سکه +80 XP 🎉"; dragonHP = 100; } else { let dm = document.getElementById("dragonMsg"); if(dm) dm.innerHTML = `💥 ${dmg} damage | سلامت: ${dragonHP}`; } let dh = document.getElementById("dragonHp"); if(dh) dh.innerHTML = dragonHP; }
+function clickCoin() { gainReward(1, 2); }
+function rollDice() { let r = Math.floor(Math.random()*6)+1; let dr = document.getElementById("diceResult"); if(dr) dr.innerHTML = "🎲 "+r; gainReward(r, 3); }
+function playMemory() { let w = Math.random()>0.5; let mo = document.getElementById("memoryOut"); if(mo) mo.innerHTML = w?"🎉 بردی +10 سکه":"😵 باختی"; if(w) gainReward(10,6); else gainReward(0,2); }
+function checkGuess() { let g = parseInt(document.getElementById("guessInput").value); let go = document.getElementById("guessOut"); if(g===secretNum){ gainReward(15,8); if(go) go.innerHTML="✅ درست!"; }else{ gainReward(0,2); if(go) go.innerHTML="❌ غلط! عدد "+secretNum; } secretNum=Math.floor(Math.random()*5)+1; let gi = document.getElementById("guessInput"); if(gi) gi.value=""; }
+function startSpeed(){ if(speedActive)return; speedActive=true; speedCount=0; speedTime=10; let st = document.getElementById("speedTimer"); if(st) st.innerHTML=speedTime; if(speedInt)clearInterval(speedInt); speedInt=setInterval(()=>{ if(speedTime<=1){ clearInterval(speedInt); speedActive=false; gainReward(speedCount,speedCount); let st2 = document.getElementById("speedTimer"); if(st2) st2.innerHTML="پایان! "+speedCount+" کلیک"; }else{ speedTime--; let st2 = document.getElementById("speedTimer"); if(st2) st2.innerHTML=speedTime; } },1000); }
+function speedClick(){ if(speedActive) speedCount++; }
+function startReaction(){ if(reactTO)clearTimeout(reactTO); reactActive=false; let rt = document.getElementById("reactionText"); if(rt) rt.innerHTML="⏳ صبر کن..."; reactTO=setTimeout(()=>{ reactActive=true; let rt2 = document.getElementById("reactionText"); if(rt2) rt2.innerHTML="🔥 بزن!"; }, Math.random()*2000+1000); }
+function hitReaction(){ if(reactActive){ gainReward(12,10); let rt = document.getElementById("reactionText"); if(rt) rt.innerHTML="✅ +12 سکه"; reactActive=false; clearTimeout(reactTO); }else{ let rt = document.getElementById("reactionText"); if(rt) rt.innerHTML="💀 زود زدی!"; } }
+function newMath(){ mathA=Math.floor(Math.random()*12); mathB=Math.floor(Math.random()*12); let mq = document.getElementById("mathQuestion"); if(mq) mq.innerHTML=mathA+" + "+mathB+" = ?"; }
+function checkMath(){ let a=parseInt(document.getElementById("mathAnswer").value); if(a===mathA+mathB){ gainReward(12,7); let mq = document.getElementById("mathQuestion"); if(mq) mq.innerHTML="✅ درست!"; newMath(); }else{ gainReward(0,2); let mq = document.getElementById("mathQuestion"); if(mq) mq.innerHTML="❌ غلط!"; newMath(); } let ma = document.getElementById("mathAnswer"); if(ma) ma.value=""; }
+function dailyReward(){ let n=Date.now(); if(n-lastDaily<86400000){ alert("❌ امروز گرفتی!"); return; } gainReward(35,50); lastDaily=n; saveData(); alert("🎁 35 سکه +50 XP!"); }
+function wheelReward(){ let n=Date.now(); if(n-lastWheel<86400000){ alert("❌ امروز چرخیدی!"); return; } let r=[15,25,40,70,120][Math.floor(Math.random()*5)]; gainReward(r,18); lastWheel=n; saveData(); alert("🎡 "+r+" سکه!"); }
+function secretRealm(){ if(xp>=2000){ gainReward(200,120); alert("🌋 قلمرو مخفی! +200 سکه +120 XP 🌋"); }else alert(`💀 نیاز به 2000 XP داری! (${xp}/2000)`); }
+
+window.addEventListener("load", () => { loadData(); newMath(); if(userName) showPage("homePage"); else showPage("loginPage"); startMovingBall(); });
+window.addEventListener("beforeunload", () => { if(ballInterval) clearInterval(ballInterval); if(speedInt) clearInterval(speedInt); if(reactTO) clearTimeout(reactTO); });
+</script>
+</body>
+</html>
